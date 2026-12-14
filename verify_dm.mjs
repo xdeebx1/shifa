@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+const p=await b.newPage();
+await p.setViewport({width:1280,height:1800});
+await p.goto('https://shifa-three-wine.vercel.app/#/diabetes',{waitUntil:'networkidle0',timeout:60000});
+await new Promise(r=>setTimeout(r,1500));
+const txt=await p.evaluate(()=>document.body.innerText);
+console.log('HAS_84_3', txt.includes('84.3'));
+console.log('HAS_EXPERIMENTAL', /أداة تجريبية|تجريبي/.test(txt));
+console.log('HAS_AUC795', txt.includes('0.795'));
+console.log('HAS_50_8', txt.includes('50.8'));
+console.log('---HEAD---');
+console.log(txt.split('\n').filter(s=>s.trim()).slice(0,40).join('\n'));
+await p.screenshot({path:'/downloads/live-diabetes-risk.png',fullPage:false});
+await b.close();

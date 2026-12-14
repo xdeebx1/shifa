@@ -1,0 +1,198 @@
+{
+ "id": "liver",
+ "route": "liver",
+ "name": "وظائف الكبد",
+ "pageTitle": "تقييم احتمال مرض في الكبد",
+ "navLabel": "الكبد",
+ "specialty": "الكبد",
+ "status": "soon",
+ "order": 9,
+ "icon": "pulse-heart",
+ "navIcon": "heart-outline",
+ "tile": "tile-amber",
+ "nav": false,
+ "short": "تقييم احتمال وجود مرض في الكبد من ١٠ قياسات لتحليل وظائف الكبد — بنموذج شجرة معزّزة (ONNX) بيشتغل في المتصفح.",
+ "eyebrow": "Tree Ensemble · ONNX",
+ "lead": "املأ القياسات اللي عندك، والنموذج يحسب الاحتمال في المتصفح ويطلعلك تقدير إحصائي — مش تشخيص.",
+ "cards": [
+  {
+   "value": "0.805",
+   "label": "AUC خارجي (HCV مصر)"
+  },
+  {
+   "value": "33.6%",
+   "label": "استرجاع عند تخصيص 97.9%"
+  },
+  {
+   "value": "0.618",
+   "label": "استرجاع عند تخصيص 85% · فشل في البار"
+  }
+ ],
+ "model": {
+  "algorithm": "Tree Ensemble (ONNX)",
+  "dataset": "Indian Liver Patient (ILPD) للتدريب · اختبار خارجي: HCV مصر (UCI 571، 589 صف)",
+  "threshold": 0.5,
+  "accuracyTest": "AUC 0.805 خارجي · استرجاع 0.618 عند تخصيص 85%",
+  "accuracyLabel": "خارجي (HCV مصر) — فشل في البار"
+ },
+ "groups": [
+  {
+   "id": "basic",
+   "label": "بيانات المريض",
+   "desc": "العمر والجنس"
+  },
+  {
+   "id": "labs",
+   "label": "تحليل وظائف الكبد",
+   "desc": "البيليروبين والإنزيمات والبروتين"
+  }
+ ],
+ "fields": [
+  {
+   "key": "AGE",
+   "type": "number",
+   "label": "العمر",
+   "en": "AGE",
+   "group": "basic",
+   "unit": "سنة",
+   "min": 1,
+   "max": 100,
+   "placeholder": "45"
+  },
+  {
+   "key": "GENDER",
+   "type": "choice",
+   "label": "الجنس",
+   "en": "GENDER",
+   "group": "basic",
+   "wide": false,
+   "options": [
+    {
+     "value": 1,
+     "label": "ذكر"
+    },
+    {
+     "value": 0,
+     "label": "أنثى"
+    }
+   ]
+  },
+  {
+   "key": "TB",
+   "type": "number",
+   "label": "البيليروبين الكلي",
+   "en": "TB",
+   "group": "labs",
+   "unit": "mg/dl",
+   "min": 0.1,
+   "max": 80,
+   "step": 0.1,
+   "placeholder": "1.0"
+  },
+  {
+   "key": "DB",
+   "type": "number",
+   "label": "البيليروبين المباشر",
+   "en": "DB",
+   "group": "labs",
+   "unit": "mg/dl",
+   "min": 0.1,
+   "max": 20,
+   "step": 0.1,
+   "placeholder": "0.3"
+  },
+  {
+   "key": "ALK",
+   "type": "number",
+   "label": "الألكالين فوسفاتيز",
+   "en": "ALK",
+   "group": "labs",
+   "unit": "IU/L",
+   "min": 50,
+   "max": 2500,
+   "placeholder": "200"
+  },
+  {
+   "key": "SGPT",
+   "type": "number",
+   "label": "إنزيم ALT",
+   "en": "SGPT",
+   "group": "labs",
+   "unit": "IU/L",
+   "min": 5,
+   "max": 2000,
+   "placeholder": "35"
+  },
+  {
+   "key": "SGOT",
+   "type": "number",
+   "label": "إنزيم AST",
+   "en": "SGOT",
+   "group": "labs",
+   "unit": "IU/L",
+   "min": 5,
+   "max": 5000,
+   "placeholder": "40"
+  },
+  {
+   "key": "TP",
+   "type": "number",
+   "label": "البروتين الكلي",
+   "en": "TP",
+   "group": "labs",
+   "unit": "g/dl",
+   "min": 2,
+   "max": 10,
+   "step": 0.1,
+   "placeholder": "7.0"
+  },
+  {
+   "key": "ALB",
+   "type": "number",
+   "label": "الألبومين",
+   "en": "ALB",
+   "group": "labs",
+   "unit": "g/dl",
+   "min": 0.5,
+   "max": 6,
+   "step": 0.1,
+   "placeholder": "3.5"
+  },
+  {
+   "key": "AG",
+   "type": "number",
+   "label": "نسبة الألبومين/الجلوبيولين",
+   "en": "AG",
+   "group": "labs",
+   "min": 0.1,
+   "max": 3,
+   "step": 0.01,
+   "placeholder": "1.0"
+  }
+ ],
+ "tabular": {
+  "numeric": [
+   "AGE",
+   "GENDER",
+   "TB",
+   "DB",
+   "ALK",
+   "SGPT",
+   "SGOT",
+   "TP",
+   "ALB",
+   "AG"
+  ],
+  "missingIndicators": [],
+  "categorical": [],
+  "inputSize": 10,
+  "zeroMeansMissing": false,
+  "probCaption": "احتمال وجود مرض في الكبد",
+  "positiveLabel": "احتمال مرتفع",
+  "negativeLabel": "احتمال منخفض",
+  "notePositive": "الموديل شايف إن الاحتمال فوق العتبة.",
+  "noteNegative": "الموديل شايف إن الاحتمال تحت العتبة.",
+  "limits": "أدق رقم للموديل ده 62.9% بس — أضعف موديل في المنصة، وده مكتوب صريح. متاخدش قرار عليه."
+ },
+ "soonNote": "مسحوبة مش تحت التطوير. التدريب على ILPD (الهند، 570 صف) والاختبار مرة واحدة على كوهورت تاني خالص (HCV مصر، 589 صف: 56 مريض و533 متبرع سليم، والحالات المشكوك فيها مستبعدة) بنفس الحقول المشتركة بس (العمر، الجنس، بيليروبين كلي، ALP، ALT، AST، ألبومين). النتيجة: AUC 0.805، استرجاع 33.6% (19/56، CI 22.9-47.0) عند تخصيص 97.9% (522/533، CI 96.3-98.8)، واسترجاع 61.8% عند تخصيص 85% — أقل من البار (85/85). السبب: فرق الانتشار وتركيبة الحالات (ILPD 71% إيجابي مقابل 9.5% في HCV)."
+}

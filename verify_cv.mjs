@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+const p=await b.newPage(); await p.setViewport({width:1280,height:1400});
+await p.goto('https://shifa-three-wine.vercel.app/#/covid-xray',{waitUntil:'networkidle0',timeout:60000});
+await new Promise(r=>setTimeout(r,1200));
+const t=await p.evaluate(()=>document.body.innerText);
+console.log('HAS_AUC951',t.includes('0.951'));
+console.log('HAS_0_44',t.includes('0/44'));
+console.log('HAS_WITHDRAWN',/مسحوبة|مسحوب/.test(t));
+console.log('---'); console.log(t.split('\n').filter(s=>s.trim()).slice(0,14).join('\n'));
+await p.screenshot({path:'/downloads/live-covid-withdrawn.png'});
+await b.close();

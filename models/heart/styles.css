@@ -1,0 +1,12 @@
+/* شفا — ستايل خاص بموديل القلب (فوق المكونات المشتركة في core/form.css) */
+#route-heart .choice-row { gap: 7px; }
+#route-heart .field-grid { row-gap: 16px; }
+#route-heart .prob-caption { white-space: nowrap; }
+#route-heart .result-label { letter-spacing: 0; }
+#route-heart .info-foot { line-height: 1.75; }
+#route-heart .section-label { margin-bottom: 10px; }
+@media (max-width: 720px) {
+  #route-heart .choice { padding: 8px 12px; font-size: 12.5px; }
+  #route-heart .prob-caption { white-space: normal; }
+  #route-heart .result-label { font-size: 19px; }
+}

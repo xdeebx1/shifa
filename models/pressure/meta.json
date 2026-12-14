@@ -1,0 +1,12 @@
+{
+  "id": "pressure",
+  "route": "pressure",
+  "name": "ضغط الدم",
+  "navLabel": "الضغط",
+  "specialty": "ضغط الدم",
+  "status": "soon",
+  "order": 3,
+  "icon": "gauge",
+  "tile": "tile-lilac",
+  "short": "تقدير احتمالية ارتفاع ضغط الدم من العوامل المتاحة."
+}

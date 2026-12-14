@@ -1,0 +1,433 @@
+{
+ "id": "breast",
+ "route": "breast",
+ "name": "تقييم سرطان الثدي",
+ "pageTitle": "تقييم احتمال خباثة ورم في الثدي",
+ "navLabel": "الثدي",
+ "specialty": "سرطان الثدي",
+ "status": "live",
+ "order": 3,
+ "icon": "ribbon",
+ "navIcon": "ribbon",
+ "tile": "tile-plum",
+ "short": "تصنيف أورام الثدي من 30 قياس في خزعة (Wisconsin WDBC، 569 صف). الرقم 96.8% هو 5-fold على نفس الداتا، ومفيش كوهورت خارجي — أداة تعليمية مش تشخيص.",
+ "eyebrow": "KNN · WDBC · 30 قياس",
+ "lead": "الأرقام دي بتتاخد من تقرير تحليل الخزعة (الـ30 قياس بتوع النواة)، مش من إحساسك. عبّي القياسات اللي في التقرير والنموذج يحسب احتمال إن الورم خبيث في المتصفح.",
+ "cards": [
+  {
+   "value": "96.8%",
+   "label": "5-fold على نفس الداتا (مش خارجي)"
+  },
+  {
+   "value": "بدون",
+   "label": "تحقق خارجي"
+  },
+  {
+   "value": "569",
+   "label": "صف في الداتا"
+  }
+ ],
+ "model": {
+  "algorithm": "KNN (k=11، تصويت موزون بالمسافة)",
+  "dataset": "Wisconsin Breast Cancer (WDBC) · 569 صف · 30 قياس",
+  "threshold": 0.5,
+  "accuracyTest": "96.8% (5-fold على نفس الداتا) — مفيش تحقق خارجي",
+  "accuracyLabel": "داخلي — مفيش كوهورت خارجي"
+ },
+ "accuracy": {
+  "threshold": 0.5,
+  "test": "96.5%",
+  "testCount": "110/114",
+  "marginTest": "98.2%",
+  "marginCount": "112/114",
+  "cv": "98.0%",
+  "inSample": "98.4%",
+  "inSampleCount": "560/569",
+  "rows": 569,
+  "malignant": 212,
+  "benign": 357
+ },
+ "params": "model_params.json",
+ "prefillNote": "الحقول متعبّاة بمتوسط الداتا عشان تقدر تجرب بسرعة. بدّل القيم بالأرقام اللي في تقرير التحليل بتاعك.",
+ "groups": [
+  {
+   "id": "mean",
+   "label": "متوسط القياسات",
+   "desc": "المتوسط الحسابي للقياسات العشرة من صورة الخزعة"
+  },
+  {
+   "id": "error",
+   "label": "خطأ القياس",
+   "desc": "الانحراف المعياري للقياس (standard error)"
+  },
+  {
+   "id": "worst",
+   "label": "أسوأ قيمة اتقاست",
+   "desc": "أكبر قيمة ظهرت للقياس في الصورة"
+  }
+ ],
+ "fields": [
+  {
+   "key": "mean radius",
+   "type": "number",
+   "label": "متوسط نصف القطر",
+   "en": "mean radius",
+   "group": "mean",
+   "min": 5.5848,
+   "max": 32.3265,
+   "step": "any",
+   "prefill": 14.067,
+   "placeholder": "14.07"
+  },
+  {
+   "key": "mean texture",
+   "type": "number",
+   "label": "متوسط تباين النسيج",
+   "en": "mean texture",
+   "group": "mean",
+   "min": 7.768,
+   "max": 45.172,
+   "step": "any",
+   "prefill": 19.247,
+   "placeholder": "19.25"
+  },
+  {
+   "key": "mean perimeter",
+   "type": "number",
+   "label": "متوسط المحيط",
+   "en": "mean perimeter",
+   "group": "mean",
+   "min": 35.032,
+   "max": 216.775,
+   "step": "any",
+   "prefill": 91.557,
+   "placeholder": "91.56"
+  },
+  {
+   "key": "mean area",
+   "type": "number",
+   "label": "متوسط المساحة",
+   "en": "mean area",
+   "group": "mean",
+   "min": 114.8,
+   "max": 2876.15,
+   "step": "any",
+   "prefill": 648.54,
+   "placeholder": "648.5"
+  },
+  {
+   "key": "mean smoothness",
+   "type": "number",
+   "label": "متوسط النعومة",
+   "en": "mean smoothness",
+   "group": "mean",
+   "min": 0.042104,
+   "max": 0.18791,
+   "step": "any",
+   "prefill": 0.0962,
+   "placeholder": "0.0962"
+  },
+  {
+   "key": "mean compactness",
+   "type": "number",
+   "label": "متوسط التماسك",
+   "en": "mean compactness",
+   "group": "mean",
+   "min": 0.015504,
+   "max": 0.39721,
+   "step": "any",
+   "prefill": 0.1039,
+   "placeholder": "0.1039"
+  },
+  {
+   "key": "mean concavity",
+   "type": "number",
+   "label": "متوسط التقعّر",
+   "en": "mean concavity",
+   "group": "mean",
+   "min": 0.0,
+   "max": 0.49082,
+   "step": "any",
+   "prefill": 0.0892,
+   "placeholder": "0.0892"
+  },
+  {
+   "key": "mean concave points",
+   "type": "number",
+   "label": "متوسط نقاط التقعّر",
+   "en": "mean concave points",
+   "group": "mean",
+   "min": 0.0,
+   "max": 0.23138,
+   "step": "any",
+   "prefill": 0.0483,
+   "placeholder": "0.0483"
+  },
+  {
+   "key": "mean symmetry",
+   "type": "number",
+   "label": "متوسط التماثل",
+   "en": "mean symmetry",
+   "group": "mean",
+   "min": 0.0848,
+   "max": 0.3496,
+   "step": "any",
+   "prefill": 0.1806,
+   "placeholder": "0.1806"
+  },
+  {
+   "key": "mean fractal dimension",
+   "type": "number",
+   "label": "متوسط البُعد الكسري",
+   "en": "mean fractal dimension",
+   "group": "mean",
+   "min": 0.039968,
+   "max": 0.112056,
+   "step": "any",
+   "prefill": 0.0628,
+   "placeholder": "0.0628"
+  },
+  {
+   "key": "radius error",
+   "type": "number",
+   "label": "خطأ نصف القطر",
+   "en": "radius error",
+   "group": "error",
+   "min": 0.0892,
+   "max": 3.30395,
+   "step": "any",
+   "prefill": 0.399,
+   "placeholder": "0.399"
+  },
+  {
+   "key": "texture error",
+   "type": "number",
+   "label": "خطأ تباين النسيج",
+   "en": "texture error",
+   "group": "error",
+   "min": 0.28816,
+   "max": 5.61775,
+   "step": "any",
+   "prefill": 1.219,
+   "placeholder": "1.22"
+  },
+  {
+   "key": "perimeter error",
+   "type": "number",
+   "label": "خطأ المحيط",
+   "en": "perimeter error",
+   "group": "error",
+   "min": 0.6056,
+   "max": 25.277,
+   "step": "any",
+   "prefill": 2.823,
+   "placeholder": "2.82"
+  },
+  {
+   "key": "area error",
+   "type": "number",
+   "label": "خطأ المساحة",
+   "en": "area error",
+   "group": "error",
+   "min": 5.4416,
+   "max": 623.53,
+   "step": "any",
+   "prefill": 39.244,
+   "placeholder": "39.24"
+  },
+  {
+   "key": "smoothness error",
+   "type": "number",
+   "label": "خطأ النعومة",
+   "en": "smoothness error",
+   "group": "error",
+   "min": 0.00137,
+   "max": 0.035799,
+   "step": "any",
+   "prefill": 0.00708,
+   "placeholder": "0.0071"
+  },
+  {
+   "key": "compactness error",
+   "type": "number",
+   "label": "خطأ التماسك",
+   "en": "compactness error",
+   "group": "error",
+   "min": 0.001802,
+   "max": 0.15571,
+   "step": "any",
+   "prefill": 0.0255,
+   "placeholder": "0.0255"
+  },
+  {
+   "key": "concavity error",
+   "type": "number",
+   "label": "خطأ التقعّر",
+   "en": "concavity error",
+   "group": "error",
+   "min": 0.0,
+   "max": 0.4554,
+   "step": "any",
+   "prefill": 0.0326,
+   "placeholder": "0.0326"
+  },
+  {
+   "key": "concave points error",
+   "type": "number",
+   "label": "خطأ نقاط التقعّر",
+   "en": "concave points error",
+   "group": "error",
+   "min": 0.0,
+   "max": 0.060708,
+   "step": "any",
+   "prefill": 0.0117,
+   "placeholder": "0.0117"
+  },
+  {
+   "key": "symmetry error",
+   "type": "number",
+   "label": "خطأ التماثل",
+   "en": "symmetry error",
+   "group": "error",
+   "min": 0.006306,
+   "max": 0.090792,
+   "step": "any",
+   "prefill": 0.0208,
+   "placeholder": "0.0208"
+  },
+  {
+   "key": "fractal dimension error",
+   "type": "number",
+   "label": "خطأ البُعد الكسري",
+   "en": "fractal dimension error",
+   "group": "error",
+   "min": 0.000716,
+   "max": 0.034316,
+   "step": "any",
+   "prefill": 0.0038,
+   "placeholder": "0.0038"
+  },
+  {
+   "key": "worst radius",
+   "type": "number",
+   "label": "أسوأ نصف القطر",
+   "en": "worst radius",
+   "group": "worst",
+   "min": 6.344,
+   "max": 41.446,
+   "step": "any",
+   "prefill": 16.177,
+   "placeholder": "16.18"
+  },
+  {
+   "key": "worst texture",
+   "type": "number",
+   "label": "أسوأ تباين النسيج",
+   "en": "worst texture",
+   "group": "worst",
+   "min": 9.616,
+   "max": 56.971,
+   "step": "any",
+   "prefill": 25.647,
+   "placeholder": "25.65"
+  },
+  {
+   "key": "worst perimeter",
+   "type": "number",
+   "label": "أسوأ المحيط",
+   "en": "worst perimeter",
+   "group": "worst",
+   "min": 40.328,
+   "max": 288.88,
+   "step": "any",
+   "prefill": 106.63,
+   "placeholder": "106.6"
+  },
+  {
+   "key": "worst area",
+   "type": "number",
+   "label": "أسوأ المساحة",
+   "en": "worst area",
+   "group": "worst",
+   "min": 148.16,
+   "max": 4892.1,
+   "step": "any",
+   "prefill": 869.03,
+   "placeholder": "869.0"
+  },
+  {
+   "key": "worst smoothness",
+   "type": "number",
+   "label": "أسوأ النعومة",
+   "en": "worst smoothness",
+   "group": "worst",
+   "min": 0.056936,
+   "max": 0.25599,
+   "step": "any",
+   "prefill": 0.1323,
+   "placeholder": "0.1323"
+  },
+  {
+   "key": "worst compactness",
+   "type": "number",
+   "label": "أسوأ التماسك",
+   "en": "worst compactness",
+   "group": "worst",
+   "min": 0.021832,
+   "max": 1.2167,
+   "step": "any",
+   "prefill": 0.2543,
+   "placeholder": "0.2543"
+  },
+  {
+   "key": "worst concavity",
+   "type": "number",
+   "label": "أسوأ التقعّر",
+   "en": "worst concavity",
+   "group": "worst",
+   "min": 0.0,
+   "max": 1.4398,
+   "step": "any",
+   "prefill": 0.2766,
+   "placeholder": "0.2766"
+  },
+  {
+   "key": "worst concave points",
+   "type": "number",
+   "label": "أسوأ نقاط التقعّر",
+   "en": "worst concave points",
+   "group": "worst",
+   "min": 0.0,
+   "max": 0.33465,
+   "step": "any",
+   "prefill": 0.1139,
+   "placeholder": "0.1139"
+  },
+  {
+   "key": "worst symmetry",
+   "type": "number",
+   "label": "أسوأ التماثل",
+   "en": "worst symmetry",
+   "group": "worst",
+   "min": 0.1252,
+   "max": 0.76337,
+   "step": "any",
+   "prefill": 0.2909,
+   "placeholder": "0.2909"
+  },
+  {
+   "key": "worst fractal dimension",
+   "type": "number",
+   "label": "أسوأ البُعد الكسري",
+   "en": "worst fractal dimension",
+   "group": "worst",
+   "min": 0.044032,
+   "max": 0.238625,
+   "step": "any",
+   "prefill": 0.0839,
+   "placeholder": "0.0839"
+  }
+ ],
+ "limits": "الموديل KNN (k=11، تصويت موزون بالمسافة) على نفس داتا WDBC اللي الموديل القديم اتدرب عليها: 569 صف، 30 قياس، تعيير StandardScaler. الدقة 96.8% بتحقق متقاطع 5-fold على نفس الداتا — **مفيش كوهورت خارجي** فيه نفس الـ30 قياس، فالرقم ده بيقيس ملاءمة الموديل للداتا مش أداءه على مرضى جداد. للمقارنة على نفس الداتا: SVM (RBF) بيوصل 97.7% بـ5-fold، بس الطريقة المطلوبة هنا KNN. المدخلات لازم تكون من تقرير تحليل الخزعة، مش من إحساس المريض. مش تشخيص، ومش بديل عن الباثولوجي.",
+ "experimental": true
+}

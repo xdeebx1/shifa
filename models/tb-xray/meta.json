@@ -1,0 +1,67 @@
+{
+ "id": "tb-xray",
+ "route": "tb-xray",
+ "name": "أشعة الصدر · السل",
+ "pageTitle": "تحليل أشعة الصدر (السل)",
+ "navLabel": "السل",
+ "specialty": "أشعة الصدر · السل",
+ "status": "soon",
+ "order": 6,
+ "icon": "xray",
+ "navIcon": "xray",
+ "tile": "tile-blue",
+ "nav": false,
+ "short": "تصنيف صورة أشعة الصدر: طبيعي أو التهاب رئوي أو اشتباه بنمط السل — موديل اتدرب على صور حقيقية وبيشتغل في المتصفح.",
+ "eyebrow": "MLP 512-256 · 128×128 · JS",
+ "lead": "ارفع صورة واضحة، والنموذج يحلّلها في المتصفح ويطلع احتمالات كل فئة. الصورة نفسها مش بتطلع من جهازك.",
+ "cards": [
+  {
+   "value": "0.783",
+   "label": "AUC على مستشفى محجوز (Shenzhen)"
+  },
+  {
+   "value": "49%",
+   "label": "استرجاع عند 10% إنذار كاذب"
+  },
+  {
+   "value": "فشل",
+   "label": "البار 85/85"
+  }
+ ],
+ "model": {
+  "algorithm": "MLP (384,192) · JS · int8",
+  "dataset": "Chest X-ray TB / Pneumonia / Normal (HF: realsudarshan/chest-xray-tb-pneumonia)",
+  "threshold": null,
+  "accuracyTest": "AUC 0.783 خارجي · استرجاع 0.49 عند 10% FP",
+  "accuracyLabel": "خارجي (Shenzhen) — فشل في البار"
+ },
+ "xray": {
+  "runtime": "json",
+  "params": "models/tb-xray/weights.js",
+  "input": 128,
+  "channels": 1,
+  "crop": false,
+  "classes": [
+   {
+    "key": "Normal",
+    "label": "طبيعي",
+    "en": "Normal"
+   },
+   {
+    "key": "Pneumonia",
+    "label": "التهاب رئوي",
+    "en": "Pneumonia"
+   },
+   {
+    "key": "Tuberculosis",
+    "label": "اشتباه بنمط السل",
+    "en": "Tuberculosis"
+   }
+  ],
+  "positiveKeys": [
+   "Tuberculosis",
+   "Pneumonia"
+  ]
+ },
+ "soonNote": "مسحوبة مش تحت التطوير. التدريب على Qatar/Dhaka والاختبار على مستشفى تالت محجوز (Shenzhen، 95 صورة): AUC 0.783، استرجاع 49% عند 10% إنذار كاذب، و53% عند 15%. جربنا بعدها مميزات ImageNet مجمّدة (AUC 0.607) ومميزات DenseNet من torchxrayvision (0.441-0.567) وموديل ViT جاهز (0.528) — كلها أسوأ. البار 85/85 محتاج تدريب يغطي سكانرز الموقع الهدف أو كوهورت محلي."
+}

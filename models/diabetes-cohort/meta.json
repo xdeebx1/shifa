@@ -1,0 +1,149 @@
+{
+ "id": "diabetes-cohort",
+ "route": "diabetes-cohort",
+ "name": "خطر السكري · كوهورت",
+ "pageTitle": "تقدير احتمال السكري من العمر والوزن والضغط",
+ "navLabel": "السكري (كوهورت)",
+ "specialty": "السكري",
+ "status": "live",
+ "order": 1.5,
+ "icon": "pulse-heart",
+ "navIcon": "heart-outline",
+ "tile": "tile-mint",
+ "nav": true,
+ "short": "تقدير احتمال السكري من ٥ عوامل متاحة في أي عيادة، متدرّب على مسح NHANES الأمريكي ومختبر على مسح BRFSS مستقل — برقم خارجي مقاس مش متوقع.",
+ "eyebrow": "Gradient Boosting · NHANES → BRFSS",
+ "lead": "املأ العمر والطول والوزن والضغط وحالة التدخين، والنموذج يحسب احتمال الإصابة بالسكري في المتصفح. الرقم اللي فوق مقاس على مسح تاني مختلف.",
+ "cards": [
+  {
+   "value": "0.735",
+   "label": "AUC على BRFSS (خارجي)"
+  },
+  {
+   "value": "0.825",
+   "label": "AUC داخلي 5-fold على NHANES"
+  },
+  {
+   "value": "5",
+   "label": "حقول للموديل"
+  }
+ ],
+ "model": {
+  "algorithm": "Gradient Boosting (JS)",
+  "dataset": "NHANES 2021-23 (8,240 شخص) · اختبار: BRFSS 2015 (253,680)",
+  "threshold": 0.246,
+  "accuracyTest": "AUC 0.735 خارجي",
+  "accuracyLabel": "AUC خارجي (BRFSS)"
+ },
+ "groups": [
+  {
+   "id": "basic",
+   "label": "البيانات الأساسية",
+   "desc": "العمر والنوع والوزن"
+  },
+  {
+   "id": "risk",
+   "label": "عوامل الخطر",
+   "desc": "الضغط والتدخين"
+  }
+ ],
+ "fields": [
+  {
+   "key": "age",
+   "type": "number",
+   "label": "العمر",
+   "en": "age",
+   "group": "basic",
+   "unit": "سنة",
+   "min": 18,
+   "max": 100,
+   "placeholder": "45"
+  },
+  {
+   "key": "sex",
+   "type": "choice",
+   "label": "النوع",
+   "en": "sex",
+   "group": "basic",
+   "wide": false,
+   "options": [
+    {
+     "value": 1,
+     "label": "ذكر"
+    },
+    {
+     "value": 0,
+     "label": "أنثى"
+    }
+   ]
+  },
+  {
+   "key": "bmi",
+   "type": "number",
+   "label": "مؤشر كتلة الجسم (BMI)",
+   "en": "bmi",
+   "group": "basic",
+   "unit": "kg/m²",
+   "min": 12,
+   "max": 60,
+   "placeholder": "27.5",
+   "step": 0.1
+  },
+  {
+   "key": "htn",
+   "type": "choice",
+   "label": "ضغط مرتفع (140/90 أو أكتر)",
+   "en": "htn",
+   "group": "risk",
+   "wide": true,
+   "options": [
+    {
+     "value": 0,
+     "label": "لا"
+    },
+    {
+     "value": 1,
+     "label": "نعم"
+    }
+   ]
+  },
+  {
+   "key": "smoker",
+   "type": "choice",
+   "label": "مدخّن حاليًا",
+   "en": "smoker",
+   "group": "risk",
+   "wide": true,
+   "options": [
+    {
+     "value": 0,
+     "label": "لا"
+    },
+    {
+     "value": 1,
+     "label": "نعم"
+    }
+   ]
+  }
+ ],
+ "tabular": {
+  "numeric": [
+   "age",
+   "sex",
+   "bmi",
+   "htn",
+   "smoker"
+  ],
+  "missingIndicators": [],
+  "categorical": [],
+  "inputSize": 5,
+  "zeroMeansMissing": false,
+  "probCaption": "احتمال الإصابة بالسكري",
+  "positiveLabel": "احتمال مرتفع",
+  "negativeLabel": "احتمال منخفض",
+  "notePositive": "الموديل شايف إن الاحتمال فوق العتبة.",
+  "noteNegative": "الموديل شايف إن الاحتمال تحت العتبة.",
+  "limits": "التدريب: NHANES 2021-23 (8,240 شخص، 10.3% عندهم سكري بتقرير ذاتي)، 5-fold داخلي AUC 0.825. الاختبار الخارجي: BRFSS 2015 (253,680 شخص، 13.9% سكري) — AUC 0.735، وعند عتبة 0.246 الاسترجاع 0.50 والتخصيص 0.80. الحقول موحّدة بين المسحين: الضغط في NHANES مقاس، وفي BRFSS تقرير ذاتي؛ والعمر في BRFSS فئات اتاخد midpoint بتاعها. التصنيف في المسحين تقرير ذاتي — ناس كتير عندها سكري ومش عارفة. ده تقدير إحصائي مش تشخيص، ومش بديل عن HbA1c أو سكر صايم."
+ },
+ "experimental": true
+}

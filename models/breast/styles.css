@@ -1,0 +1,15 @@
+/* شفا — ستايل خاص بموديل سرطان الثدي: ٣٠ حقل رقمي في تلات مجموعات */
+#route-breast .prefill-note { margin: 0 0 8px; }
+#route-breast .form-section { margin-top: 14px; }
+#route-breast .field-grid { grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+#route-breast .field { gap: 6px; }
+#route-breast .field > label { font-size: 12px; }
+#route-breast .input-wrap input { font-size: 15px; padding: 10px 12px; }
+#route-breast .result-label { letter-spacing: 0; font-size: 20px; }
+#route-breast .info-foot { line-height: 1.75; }
+@media (max-width: 720px) {
+  #route-breast .field-grid { gap: 10px 8px; }
+  #route-breast .field > label { font-size: 11px; }
+  #route-breast .input-wrap input { font-size: 14px; padding: 9px 10px; }
+  #route-breast .prefill-note { font-size: 11px; }
+}

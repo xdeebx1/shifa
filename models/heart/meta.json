@@ -1,0 +1,200 @@
+{
+ "id": "heart",
+ "route": "heart",
+ "name": "تقييم خطر القلب",
+ "pageTitle": "تقييم خطر ضيق الشرايين التاجية",
+ "navLabel": "القلب",
+ "specialty": "القلب",
+ "status": "live",
+ "order": 2,
+ "icon": "heart",
+ "navIcon": "heart-outline",
+ "tile": "tile-peach",
+ "short": "تقدير خطر ضيق الشرايين التاجية من 7 حقول متسجلة بنفس الطريقة في 4 مستشفيات، بنموذج ensemble متحقق بـleave-one-hospital-out.",
+ "eyebrow": "GB + RF · 7 حقول · تحقق على 4 مستشفيات",
+ "lead": "أدخل البيانات السبعة، والنموذج يحسب احتمال ضيق في الشرايين التاجية أكبر من ٥٠٪. الأرقام فوق من مستشفيات تانية مش من نفس داتا التدريب.",
+ "cards": [
+  {
+   "value": "0.806",
+   "label": "AUC خارجي (leave-one-hospital-out)"
+  },
+  {
+   "value": "0.63 / 0.85",
+   "label": "استرجاع / تخصيص"
+  },
+  {
+   "value": "7",
+   "label": "حقول للموديل"
+  }
+ ],
+ "model": {
+  "algorithm": "GB + Random Forest (ensemble)",
+  "dataset": "UCI Heart Disease · 4 مستشفيات · 920 حالة",
+  "threshold": 0.675,
+  "accuracyTest": "AUC 0.806 خارجي",
+  "accuracyTestSplit": "86.7%",
+  "accuracyLabel": "AUC خارجي (4 مستشفيات)"
+ },
+ "accuracy": {
+  "threshold": 0.5,
+  "test": "86.7%",
+  "testCount": "52/60",
+  "cv": "83.1%",
+  "inSample": "84.5%",
+  "inSampleCount": "251/297",
+  "rows": 297,
+  "rawRows": 303,
+  "positives": 137,
+  "negatives": 160,
+  "C": 0.01
+ },
+ "params": "model_params.json",
+ "groups": [
+  {
+   "id": "basic",
+   "label": "البيانات الأساسية",
+   "desc": "العمر والجنس والضغط"
+  },
+  {
+   "id": "symptoms",
+   "label": "الأعراض",
+   "desc": "نوع ألم الصدر"
+  },
+  {
+   "id": "exam",
+   "label": "نتائج الفحص",
+   "desc": "اختبار المجهود ورسم القلب"
+  }
+ ],
+ "fields": [
+  {
+   "key": "age",
+   "type": "number",
+   "label": "العمر",
+   "en": "age",
+   "group": "basic",
+   "unit": "سنة",
+   "min": 18,
+   "max": 110,
+   "placeholder": "55"
+  },
+  {
+   "key": "sex",
+   "type": "choice",
+   "label": "الجنس",
+   "en": "sex",
+   "group": "basic",
+   "wide": false,
+   "options": [
+    {
+     "value": 1,
+     "label": "ذكر"
+    },
+    {
+     "value": 0,
+     "label": "أنثى"
+    }
+   ]
+  },
+  {
+   "key": "trestbps",
+   "type": "number",
+   "label": "ضغط الدم وقت الراحة",
+   "en": "trestbps",
+   "group": "basic",
+   "unit": "mm Hg",
+   "min": 80,
+   "max": 220,
+   "placeholder": "130"
+  },
+  {
+   "key": "cp",
+   "type": "choice",
+   "label": "نوع ألم الصدر",
+   "en": "cp",
+   "group": "symptoms",
+   "wide": true,
+   "options": [
+    {
+     "value": 0,
+     "label": "من غير ألم"
+    },
+    {
+     "value": 1,
+     "label": "ألم غير نموذجي"
+    },
+    {
+     "value": 2,
+     "label": "ألم غير قلبي"
+    },
+    {
+     "value": 3,
+     "label": "ألم نموذجي"
+    }
+   ]
+  },
+  {
+   "key": "thalch",
+   "type": "number",
+   "label": "أقصى معدل لضربات القلب",
+   "en": "thalch",
+   "group": "exam",
+   "unit": "نبضة/د",
+   "min": 60,
+   "max": 220,
+   "placeholder": "150"
+  },
+  {
+   "key": "exang",
+   "type": "choice",
+   "label": "ألم صدر مع المجهود",
+   "en": "exang",
+   "group": "exam",
+   "wide": false,
+   "options": [
+    {
+     "value": 0,
+     "label": "لا"
+    },
+    {
+     "value": 1,
+     "label": "نعم"
+    }
+   ]
+  },
+  {
+   "key": "oldpeak",
+   "type": "number",
+   "label": "انخفاض ST مع المجهود",
+   "en": "oldpeak",
+   "group": "exam",
+   "unit": "mm",
+   "min": 0,
+   "max": 7,
+   "placeholder": "1.0",
+   "step": 0.1
+  }
+ ],
+ "tabular": {
+  "numeric": [
+   "age",
+   "sex",
+   "cp",
+   "trestbps",
+   "thalch",
+   "exang",
+   "oldpeak"
+  ],
+  "missingIndicators": [],
+  "categorical": [],
+  "inputSize": 7,
+  "zeroMeansMissing": false,
+  "probCaption": "احتمال ضيق الشرايين التاجية",
+  "positiveLabel": "خطر مرتفع",
+  "negativeLabel": "خطر منخفض",
+  "notePositive": "الموديل شايف إن الاحتمال فوق العتبة.",
+  "noteNegative": "الموديل شايف إن الاحتمال تحت العتبة.",
+  "limits": "الموديل: GB + Random Forest (متوسط في فضاء الـlogit) على 7 حقول، والتحقق leave-one-hospital-out على 4 مستشفيات (920 حالة): متوسط AUC 0.806 (0.87 / 0.88 / 0.71 / 0.77). المعايرة والـOOF على نفس الـ4 مستشفيات، والعتبة 0.675: استرجاع 0.63 وتخصيص 0.85 في التقييم المتقاطع. الحقول الـ7 هي اللي بتتسجل بنفس الطريقة في المستشفيات الأربعة. الـ6 حقول اللي اتشالت (الكوليسترول، سكر صايم، رسم القلب، عدد الأوعية المصابة، نتيجة التروية، ميل ST) مش متسجلة بنفس التعريف أو ناقصة في أكتر من مركز، فوجودها كان بيضر النقل مش بيساعده. الموديل أقوى لما يتعاير لكل مستشفى على حدة (تطبيع لكل مركز رفع المتوسط لـ0.814) — أداة على النت مش عندها توزيع المستشفى الهدف، فالأرقام فوق هي المتاحة. مش تشخيص."
+ },
+ "experimental": true
+}

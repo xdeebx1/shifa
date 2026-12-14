@@ -1,0 +1,514 @@
+{
+ "id": "kidney",
+ "route": "kidney",
+ "name": "وظائف الكلى",
+ "pageTitle": "تقييم احتمال مرض في الكلى",
+ "navLabel": "الكلى",
+ "specialty": "الكلى",
+ "status": "live",
+ "order": 8,
+ "icon": "gauge",
+ "navIcon": "gauge",
+ "tile": "tile-lilac",
+ "nav": false,
+ "short": "تقييم احتمال وجود مرض في الكلى من ١٤ قياس معملي و١٠ عوامل سريرية — بنموذج شجرة معزّزة (ONNX) بيشتغل في المتصفح.",
+ "eyebrow": "Tree Ensemble · ONNX",
+ "lead": "املأ القياسات اللي عندك، والنموذج يحسب الاحتمال في المتصفح ويطلعلك تقدير إحصائي — مش تشخيص.",
+ "cards": [
+  {
+   "value": "99.75%",
+   "label": "دقة 5-fold (مقاسة عندنا)"
+  },
+  {
+   "value": "48",
+   "label": "حقل للموديل"
+  },
+  {
+   "value": "JS",
+   "label": "الحساب في المتصفح"
+  }
+ ],
+ "model": {
+  "algorithm": "Tree Ensemble (ONNX)",
+  "dataset": "Chronic Kidney Disease (UCI)",
+  "threshold": 0.5,
+  "accuracyTest": "99.75%",
+  "accuracyLabel": "دقة 5-fold (مقاسة عندنا)",
+  "limits": "قياسنا: 99.75% ± 0.50 بـ5-fold على نفس داتا UCI CKD. أول تحقق خارجي (NHANES 2021-23، 11,933 صف، المرض معرّف بـeGFR<60): AUC 0.699، استرجاع 44%، تخصيص 98.7% — يعني بيمسك أقل من نص الحالات الحقيقية. متستخدمش النتيجة لتشخيص مرض الكلى أو استبعاده."
+ },
+ "groups": [
+  {
+   "id": "basic",
+   "label": "بيانات المريض",
+   "desc": "العمر والضغط والبول"
+  },
+  {
+   "id": "labs",
+   "label": "تحاليل الدم",
+   "desc": "سكر ويوريا وكرياتينين وصورة دم"
+  },
+  {
+   "id": "history",
+   "label": "التاريخ المرضي",
+   "desc": "ضغط وسكري وأعراض"
+  }
+ ],
+ "fields": [
+  {
+   "key": "age",
+   "type": "number",
+   "label": "العمر",
+   "en": "age",
+   "group": "basic",
+   "unit": "سنة",
+   "min": 1,
+   "max": 100,
+   "placeholder": "55"
+  },
+  {
+   "key": "bp",
+   "type": "number",
+   "label": "ضغط الدم",
+   "en": "bp",
+   "group": "basic",
+   "unit": "mm Hg",
+   "min": 40,
+   "max": 200,
+   "placeholder": "80"
+  },
+  {
+   "key": "sg",
+   "type": "number",
+   "label": "الكثافة النوعية للبول",
+   "en": "sg",
+   "group": "basic",
+   "min": 1.0,
+   "max": 1.03,
+   "step": 0.001,
+   "placeholder": "1.020"
+  },
+  {
+   "key": "al",
+   "type": "number",
+   "label": "الألبيومين في البول",
+   "en": "al",
+   "group": "basic",
+   "unit": "0-5",
+   "min": 0,
+   "max": 5,
+   "step": 1,
+   "placeholder": "1"
+  },
+  {
+   "key": "su",
+   "type": "number",
+   "label": "السكر في البول",
+   "en": "su",
+   "group": "basic",
+   "unit": "0-5",
+   "min": 0,
+   "max": 5,
+   "step": 1,
+   "placeholder": "0"
+  },
+  {
+   "key": "rbc",
+   "type": "choice",
+   "label": "كرات الدم الحمراء في البول",
+   "en": "rbc",
+   "group": "basic",
+   "wide": false,
+   "options": [
+    {
+     "value": "normal",
+     "label": "طبيعي"
+    },
+    {
+     "value": "abnormal",
+     "label": "غير طبيعي"
+    }
+   ]
+  },
+  {
+   "key": "pc",
+   "type": "choice",
+   "label": "خلايا صديد في البول",
+   "en": "pc",
+   "group": "basic",
+   "wide": false,
+   "options": [
+    {
+     "value": "normal",
+     "label": "طبيعي"
+    },
+    {
+     "value": "abnormal",
+     "label": "غير طبيعي"
+    }
+   ]
+  },
+  {
+   "key": "pcc",
+   "type": "choice",
+   "label": "كتل صديد",
+   "en": "pcc",
+   "group": "basic",
+   "wide": false,
+   "options": [
+    {
+     "value": "present",
+     "label": "موجود"
+    },
+    {
+     "value": "notpresent",
+     "label": "غير موجود"
+    }
+   ]
+  },
+  {
+   "key": "ba",
+   "type": "choice",
+   "label": "بكتيريا في البول",
+   "en": "ba",
+   "group": "basic",
+   "wide": false,
+   "options": [
+    {
+     "value": "present",
+     "label": "موجود"
+    },
+    {
+     "value": "notpresent",
+     "label": "غير موجود"
+    }
+   ]
+  },
+  {
+   "key": "bgr",
+   "type": "number",
+   "label": "سكر الدم العشوائي",
+   "en": "bgr",
+   "group": "labs",
+   "unit": "mg/dl",
+   "min": 20,
+   "max": 500,
+   "placeholder": "120"
+  },
+  {
+   "key": "bu",
+   "type": "number",
+   "label": "يوريا الدم",
+   "en": "bu",
+   "group": "labs",
+   "unit": "mg/dl",
+   "min": 1,
+   "max": 400,
+   "placeholder": "36"
+  },
+  {
+   "key": "sc",
+   "type": "number",
+   "label": "الكرياتينين",
+   "en": "sc",
+   "group": "labs",
+   "unit": "mg/dl",
+   "min": 0.1,
+   "max": 20,
+   "step": 0.1,
+   "placeholder": "1.2"
+  },
+  {
+   "key": "sod",
+   "type": "number",
+   "label": "الصوديوم",
+   "en": "sod",
+   "group": "labs",
+   "unit": "mEq/L",
+   "min": 100,
+   "max": 170,
+   "placeholder": "137"
+  },
+  {
+   "key": "pot",
+   "type": "number",
+   "label": "البوتاسيوم",
+   "en": "pot",
+   "group": "labs",
+   "unit": "mEq/L",
+   "min": 1,
+   "max": 10,
+   "step": 0.1,
+   "placeholder": "4.4"
+  },
+  {
+   "key": "hemo",
+   "type": "number",
+   "label": "الهيموجلوبين",
+   "en": "hemo",
+   "group": "labs",
+   "unit": "g/dl",
+   "min": 3,
+   "max": 20,
+   "step": 0.1,
+   "placeholder": "15.4"
+  },
+  {
+   "key": "pcv",
+   "type": "number",
+   "label": "حجم الخلايا المضغوطة",
+   "en": "pcv",
+   "group": "labs",
+   "unit": "%",
+   "min": 10,
+   "max": 60,
+   "placeholder": "44"
+  },
+  {
+   "key": "wc",
+   "type": "number",
+   "label": "كرات الدم البيضاء",
+   "en": "wc",
+   "group": "labs",
+   "unit": "cells",
+   "min": 2000,
+   "max": 27000,
+   "placeholder": "7800"
+  },
+  {
+   "key": "rc",
+   "type": "number",
+   "label": "كرات الدم الحمراء",
+   "en": "rc",
+   "group": "labs",
+   "unit": "مليون",
+   "min": 1,
+   "max": 8,
+   "step": 0.1,
+   "placeholder": "5.2"
+  },
+  {
+   "key": "htn",
+   "type": "choice",
+   "label": "ضغط مرتفع",
+   "en": "htn",
+   "group": "history",
+   "wide": false,
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    }
+   ]
+  },
+  {
+   "key": "dm",
+   "type": "choice",
+   "label": "سكري",
+   "en": "dm",
+   "group": "history",
+   "wide": false,
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    }
+   ]
+  },
+  {
+   "key": "cad",
+   "type": "choice",
+   "label": "شريان تاجي",
+   "en": "cad",
+   "group": "history",
+   "wide": false,
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    }
+   ]
+  },
+  {
+   "key": "appet",
+   "type": "choice",
+   "label": "الشهية",
+   "en": "appet",
+   "group": "history",
+   "wide": false,
+   "options": [
+    {
+     "value": "good",
+     "label": "كويسة"
+    },
+    {
+     "value": "poor",
+     "label": "ضعيفة"
+    }
+   ]
+  },
+  {
+   "key": "pe",
+   "type": "choice",
+   "label": "وذمة (تورم)",
+   "en": "pe",
+   "group": "history",
+   "wide": false,
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    }
+   ]
+  },
+  {
+   "key": "ane",
+   "type": "choice",
+   "label": "أنيميا",
+   "en": "ane",
+   "group": "history",
+   "wide": false,
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    }
+   ]
+  }
+ ],
+ "tabular": {
+  "numeric": [
+   "age",
+   "bp",
+   "sg",
+   "al",
+   "su",
+   "bgr",
+   "bu",
+   "sc",
+   "sod",
+   "pot",
+   "hemo",
+   "pcv",
+   "wc",
+   "rc"
+  ],
+  "missingIndicators": [
+   "age",
+   "bp",
+   "sg",
+   "al",
+   "su",
+   "bgr",
+   "bu",
+   "sc",
+   "sod",
+   "pot",
+   "hemo",
+   "pcv",
+   "wc",
+   "rc"
+  ],
+  "categorical": [
+   {
+    "name": "rbc",
+    "categories": [
+     "abnormal",
+     "normal"
+    ]
+   },
+   {
+    "name": "pc",
+    "categories": [
+     "abnormal",
+     "normal"
+    ]
+   },
+   {
+    "name": "pcc",
+    "categories": [
+     "notpresent",
+     "present"
+    ]
+   },
+   {
+    "name": "ba",
+    "categories": [
+     "notpresent",
+     "present"
+    ]
+   },
+   {
+    "name": "htn",
+    "categories": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "name": "dm",
+    "categories": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "name": "cad",
+    "categories": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "name": "appet",
+    "categories": [
+     "good",
+     "poor"
+    ]
+   },
+   {
+    "name": "pe",
+    "categories": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "name": "ane",
+    "categories": [
+     "no",
+     "yes"
+    ]
+   }
+  ],
+  "inputSize": 48,
+  "zeroMeansMissing": true,
+  "probCaption": "احتمال وجود مرض في الكلى",
+  "positiveLabel": "احتمال مرتفع",
+  "negativeLabel": "احتمال منخفض",
+  "notePositive": "الموديل شايف إن الاحتمال فوق العتبة.",
+  "noteNegative": "الموديل شايف إن الاحتمال تحت العتبة.",
+  "limits": "قياسنا: 99.75% ± 0.50 بـ5-fold على نفس داتا UCI CKD. أول تحقق خارجي (NHANES 2021-23، 11,933 صف، المرض معرّف بـeGFR<60): AUC 0.699، استرجاع 44%، تخصيص 98.7% — يعني بيمسك أقل من نص الحالات الحقيقية. متستخدمش النتيجة لتشخيص مرض الكلى أو استبعاده."
+ },
+ "limits": "قياسنا: 99.75% ± 0.50 بـ5-fold على نفس داتا UCI CKD. أول تحقق خارجي (NHANES 2021-23، 11,933 صف، المرض معرّف بـeGFR<60): AUC 0.699، استرجاع 44%، تخصيص 98.7% — يعني بيمسك أقل من نص الحالات الحقيقية. متستخدمش النتيجة لتشخيص مرض الكلى أو استبعاده.",
+ "experimental": true
+}

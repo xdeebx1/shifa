@@ -1,0 +1,176 @@
+{
+ "id": "diabetes",
+ "route": "diabetes",
+ "name": "مؤشر خطر السكري",
+ "pageTitle": "مؤشر خطر السكري (مش تشخيص)",
+ "navLabel": "السكري",
+ "specialty": "السكري",
+ "status": "live",
+ "order": 1,
+ "icon": "pulse-heart",
+ "navIcon": "heart-outline",
+ "tile": "tile-mint",
+ "short": "مؤشر خطر من العمر والجنس و١٤ عرض، بنموذج Bernoulli Naive Bayes على UCI 529. الموديل ده مالوش تحقق خارجي، ومش تشخيص.",
+ "eyebrow": "Bernoulli Naive Bayes · UCI 529 · مؤشر خطر مش تشخيص",
+ "lead": "الأداة دي مؤشر خطر، مش تشخيص: بتوريك إزاي النموذج بيحسب من الأعراض، ومفيش نسخة منها متحققة على كوهورت خارجي. جرّبنا نسخة بديلة على استبيانات (NHANES للتدريب وBRFSS للاختبار) فوصلت AUC 0.795 واسترجاع 50.8% عند تخصيص 85%، وده فشل في البار (85/85)، فسايبين الأداة مؤشر خطر بس.",
+ "cards": [
+  {
+   "value": "بدون",
+   "label": "تحقق خارجي للموديل الحالي"
+  },
+  {
+   "value": "0.795",
+   "label": "AUC خارجي للنسخة البديلة (NHANES→BRFSS)"
+  },
+  {
+   "value": "50.8%",
+   "label": "استرجاع عند تخصيص 85% · فشل في البار"
+  }
+ ],
+ "model": {
+  "algorithm": "Bernoulli Naive Bayes (العمر + الجنس + ١٤ عرض)",
+  "dataset": "UCI 529 (251 صف) للتدريب · مفيش كوهورت خارجي للموديل ده",
+  "threshold": 0.101,
+  "accuracyTest": "مفيش رقم خارجي للموديل الحالي · النسخة البديلة: AUC 0.795 خارجي وفشلت في البار",
+  "accuracyLabel": "مؤشر خطر مش تشخيص"
+ },
+ "accuracy": {
+  "threshold": 0.101,
+  "rawRows": 520,
+  "rows": 251,
+  "externalAUC": "0.795",
+  "externalRecall": "50.8%",
+  "externalSpec": "85%",
+  "externalTrain": "NHANES 2017–2018 (4,666 بالغ)",
+  "externalTest": "BRFSS 2015 (225,152 مشارك)",
+  "note": "النسخة البديلة دي موديل استبيان مختلف عن الموديل اللي شغّال هنا، فالأرقام دي بتقول إن الاستبيانات لوحدها مش كفاية، مش بتوصف الموديل الحالي."
+ },
+ "params": "model_params.json",
+ "fields": [
+  {
+   "key": "Age",
+   "type": "number",
+   "label": "العمر",
+   "en": "Age",
+   "unit": "سنة",
+   "min": 1,
+   "max": 120,
+   "placeholder": "40"
+  },
+  {
+   "key": "Gender",
+   "type": "choice",
+   "label": "الجنس",
+   "en": "Gender",
+   "options": [
+    {
+     "value": "Male",
+     "label": "ذكر"
+    },
+    {
+     "value": "Female",
+     "label": "أنثى"
+    }
+   ]
+  },
+  {
+   "key": "Polyuria",
+   "type": "boolean",
+   "label": "كثرة التبول",
+   "en": "Polyuria",
+   "note": "من أشهر علامات ارتفاع السكر: الكلى بتحاول تتخلص من الجلوكوز الزائد في البول."
+  },
+  {
+   "key": "Polydipsia",
+   "type": "boolean",
+   "label": "العطش الشديد",
+   "en": "Polydipsia",
+   "note": "العطش الشديد بييجي بعد كثرة التبول، لأن الجسم بيفقد سوائل."
+  },
+  {
+   "key": "sudden weight loss",
+   "type": "boolean",
+   "label": "نزول وزن مفاجئ",
+   "en": "Sudden weight loss",
+   "note": "لما السكر ميدخلش الخلايا، الجسم يبدأ يحرق دهون وعضلات، فالوزن ينزل من غير سبب واضح."
+  },
+  {
+   "key": "weakness",
+   "type": "boolean",
+   "label": "ضعف عام",
+   "en": "Weakness",
+   "note": "الخلايا مش بتاخد طاقة كفاية من الجلوكوز، فبيبقى فيه إحساس بالإجهاد."
+  },
+  {
+   "key": "Polyphagia",
+   "type": "boolean",
+   "label": "جوع شديد / أكل زيادة",
+   "en": "Polyphagia",
+   "note": "الجسم مش بيستفيد من السكر اللي في الدم، فبيطلب أكل أكتر."
+  },
+  {
+   "key": "Genital thrush",
+   "type": "boolean",
+   "label": "التهاب فطري تناسلي",
+   "en": "Genital thrush",
+   "note": "نسبة السكر العالية في الدم بتشجّع نمو الفطريات، خصوصًا في المناطق الرطبة."
+  },
+  {
+   "key": "visual blurring",
+   "type": "boolean",
+   "label": "زغللة في الرؤية",
+   "en": "Visual blurring",
+   "note": "تغيّر نسبة السوائل في عدسة العين بسبب تقلّب السكر بيأثر على وضوح الرؤية."
+  },
+  {
+   "key": "Itching",
+   "type": "boolean",
+   "label": "حكة في الجسم",
+   "en": "Itching",
+   "note": "جفاف الجلد وتأثر الأعصاب الطرفية ممكن يعملوا حكة مستمرة."
+  },
+  {
+   "key": "Irritability",
+   "type": "boolean",
+   "label": "عصبية وسرعة انفعال",
+   "en": "Irritability",
+   "note": "تقلّب مستوى السكر بيرتبط بتغيّر المزاج والعصبية."
+  },
+  {
+   "key": "delayed healing",
+   "type": "boolean",
+   "label": "تأخر شفاء الجروح",
+   "en": "Delayed healing",
+   "note": "السكر العالي بيأثر على الدورة الدموية الدقيقة وعلى المناعة، فالجروح بتتأخر في الشفا."
+  },
+  {
+   "key": "partial paresis",
+   "type": "boolean",
+   "label": "ضعف جزئي في العضلات",
+   "en": "Partial paresis",
+   "note": "من مضاعفات ارتفاع السكر المزمن على الأعصاب الطرفية."
+  },
+  {
+   "key": "muscle stiffness",
+   "type": "boolean",
+   "label": "تيبس العضلات",
+   "en": "Muscle stiffness",
+   "note": "التيبس ممكن يرتبط بتأثر الأعصاب والعضلات مع ارتفاع السكر المزمن."
+  },
+  {
+   "key": "Alopecia",
+   "type": "boolean",
+   "label": "تساقط الشعر",
+   "en": "Alopecia",
+   "note": "الإجهاد المستمر والتغيّر الهرموني ممكن يزوّد تساقط الشعر."
+  },
+  {
+   "key": "Obesity",
+   "type": "boolean",
+   "label": "سمنة",
+   "en": "Obesity",
+   "note": "السمنة عامل خطر معروف للنوع التاني من السكري، وهي هنا إجابة نعم/لا مش رقم."
+  }
+ ],
+ "experimental": true
+}

@@ -1,0 +1,182 @@
+{
+ "id": "kidney-labs",
+ "route": "kidney-labs",
+ "name": "وظائف الكلى · تحاليل المعمل",
+ "pageTitle": "تقييم احتمال ضعف وظائف الكلى من ٨ تحاليل",
+ "navLabel": "الكلى (معامل)",
+ "specialty": "الكلى",
+ "status": "live",
+ "order": 7.5,
+ "icon": "pulse-heart",
+ "navIcon": "heart-outline",
+ "tile": "tile-mint",
+ "nav": true,
+ "short": "نسخة من موديل الكلى بتحسب eGFR من الكرياتينين والعمر وتستخدمه مع اليوريا، ومتحققة على كوهورت مستشفى تاني.",
+ "eyebrow": "Logistic · eGFR + يوريا · تحقق خارجي",
+ "lead": "املأ التحاليل اللي عندك، والنموذج يحسب eGFR من الكرياتينين والعمر ويستخدمه مع اليوريا في المتصفح. الرقم مبني على اختبار خارجي حقيقي، ومكتوب معاه حدوده.",
+ "cards": [
+  {
+   "value": "0.922",
+   "label": "AUC خارجي (بوسطن)"
+  },
+  {
+   "value": "0.865 / 0.828",
+   "label": "استرجاع / تخصيص (متوسط ١٠ تقسيمات)"
+  },
+  {
+   "value": "0.673",
+   "label": "أدنى تخصيص في تقسيمة"
+  }
+ ],
+ "model": {
+  "algorithm": "Logistic على eGFR (CKD-EPI 2021) + يوريا",
+  "dataset": "UCI CKD (400 حالة) للتدريب · MIMIC-IV demo (100 مريض) للاختبار",
+  "threshold": 0.5516,
+  "accuracyTest": "AUC 0.922 خارجي",
+  "accuracyLabel": "AUC خارجي (كوهورت بوسطن)"
+ },
+ "groups": [
+  {
+   "id": "patient",
+   "label": "بيانات المريض",
+   "desc": "العمر"
+  },
+  {
+   "id": "labs",
+   "label": "تحاليل الدم",
+   "desc": "كرياتينين ويوريا وأملاح وصورة دم"
+  }
+ ],
+ "fields": [
+  {
+   "key": "age",
+   "type": "number",
+   "label": "العمر",
+   "en": "age",
+   "group": "patient",
+   "unit": "سنة",
+   "min": 1,
+   "max": 110,
+   "placeholder": "55"
+  },
+  {
+   "key": "sc",
+   "type": "number",
+   "label": "كرياتينين المصل",
+   "en": "sc",
+   "group": "labs",
+   "unit": "mg/dL",
+   "min": 0.1,
+   "max": 25,
+   "placeholder": "1.2",
+   "step": 0.1
+  },
+  {
+   "key": "bu",
+   "type": "number",
+   "label": "يوريا الدم (BUN)",
+   "en": "bu",
+   "group": "labs",
+   "unit": "mg/dL",
+   "min": 1,
+   "max": 300,
+   "placeholder": "36"
+  },
+  {
+   "key": "sod",
+   "type": "number",
+   "label": "الصوديوم",
+   "en": "sod",
+   "group": "labs",
+   "unit": "mEq/L",
+   "min": 90,
+   "max": 180,
+   "placeholder": "138"
+  },
+  {
+   "key": "pot",
+   "type": "number",
+   "label": "البوتاسيوم",
+   "en": "pot",
+   "group": "labs",
+   "unit": "mEq/L",
+   "min": 1,
+   "max": 9,
+   "placeholder": "4.2",
+   "step": 0.1
+  },
+  {
+   "key": "hemo",
+   "type": "number",
+   "label": "الهيموجلوبين",
+   "en": "hemo",
+   "group": "labs",
+   "unit": "g/dL",
+   "min": 1,
+   "max": 22,
+   "placeholder": "12.5",
+   "step": 0.1
+  },
+  {
+   "key": "wc",
+   "type": "number",
+   "label": "كرات الدم البيضاء",
+   "en": "wc",
+   "group": "labs",
+   "unit": "cells/cmm",
+   "min": 0.1,
+   "max": 100,
+   "placeholder": "8.5",
+   "step": 0.1
+  },
+  {
+   "key": "rc",
+   "type": "number",
+   "label": "كرات الدم الحمراء",
+   "en": "rc",
+   "group": "labs",
+   "unit": "million/cmm",
+   "min": 0.1,
+   "max": 9,
+   "placeholder": "4.2",
+   "step": 0.1
+  }
+ ],
+ "tabular": {
+  "numeric": [
+   "age",
+   "bu",
+   "sc",
+   "sod",
+   "pot",
+   "hemo",
+   "wc",
+   "rc"
+  ],
+  "missingIndicators": [],
+  "categorical": [],
+  "inputSize": 10,
+  "zeroMeansMissing": false,
+  "probCaption": "احتمال ضعف وظائف الكلى",
+  "positiveLabel": "احتمال مرتفع",
+  "negativeLabel": "احتمال منخفض",
+  "notePositive": "الموديل شايف إن الاحتمال فوق العتبة.",
+  "noteNegative": "الموديل شايف إن الاحتمال تحت العتبة.",
+  "limits": "التحقق الخارجي: مستشفى بوسطن (MIMIC-IV demo، ١٠٠ مريض، التشخيص بكود ICD). الموديل بيحسب eGFR من الكرياتينين والعمر بمعادلة CKD-EPI 2021 (بمعامل محايد للجنس) وبيستخدمه مع اليوريا. تحذير مهم: الـeGFR نفسه هو المعيار السريري لتعريف CKD، والتشخيص هنا كود ICD — يعني الموديل بيعيد اشتقاق جزء من التعريف، فالرقم العالي مش دليل على قدرة تشخيصية إضافية. AUC 0.922 خارجي. وعلى ١٠ تقسيمات مرضى مستقلة (العتبة من نص المرضى والتقييم على النص التاني): الاسترجاع متوسط 0.865 (أدنى 0.825)، لكن التخصيص متوسط 0.828 وأدنى قيمة 0.673 — يعني العتبة مش مستقرة على كل تقسيمة، ومفيش تقسيمة واحدة تعدّي 85/85 بشكل موثوق. مش بيشخّص ولا بيغني عن تحليل معمل حقيقي.",
+  "derived": [
+   {
+    "name": "bu_sc",
+    "op": "div",
+    "a": "bu",
+    "b": "sc"
+   },
+   {
+    "name": "sc_age",
+    "op": "mul_log",
+    "a": "sc",
+    "b": "age"
+   }
+  ]
+ },
+ "experimental": true
+}

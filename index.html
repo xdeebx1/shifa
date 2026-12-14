@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shifa — منصة تقييم صحي بالذكاء الاصطناعي</title>
+<meta name="description" content="شفا (Shifa): منصة تقييم صحي بالذكاء الاصطناعي تعمل بالكامل داخل المتصفح. أدوات متاحة: تقييم خطر السكري، خطر ضيق الشرايين التاجية، احتمال خباثة ورم في الثدي، تحليل أشعة الصدر لكوفيد-19، وتقييم وظائف الكلى — كل موديل بيحسب على جهازك.">
+<meta name="theme-color" content="#faf7f3">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b4a3a'/%3E%3Cpath d='M5 17h5l2.5-5 3.5 10 3-5h8' fill='none' stroke='%23c9f06a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core/styles.css">
+<link rel="stylesheet" href="core/form.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/" aria-label="شفا — الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M5 17h5l2.6-5.4L16.2 22l3-5h7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>شفا</strong>
+        <small>Shifa</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="التنقل"></nav>
+
+    <div class="header-actions">
+      <span class="badge-browser">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 3.5l17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        داخل المتصفح
+      </span>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ الرئيسية ============ -->
+  <section class="route" id="route-home" hidden>
+    <div class="hero-panel">
+      <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">منصة تقييم صحي · تعمل بالكامل في المتصفح</p>
+        <h1>تقييم صحي <span class="hl">أذكى</span>، وبياناتك على جهازك</h1>
+        <p class="hero-lead">شفا بتجمع أدوات تقييم لكل تخصص، وكل أداة فيها موديلها الخاص بيشتغل جوه المتصفح، من غير سيرفر ولا رفع لأي بيانات.</p>
+        <div class="hero-actions">
+          <a class="btn-lime" href="#/diabetes">ابدأ تقييم السكري</a>
+          <a class="btn-outline-light" href="#/warnings">التحذيرات والتنبيهات</a>
+        </div>
+      </div>
+
+      <div class="hero-preview" aria-hidden="true">
+        <div class="preview-card">
+          <div class="preview-top">
+            <span class="preview-tag">Positive</span>
+            <span class="preview-thr">العتبة 0.101</span>
+          </div>
+          <p class="preview-title">احتمال مرتفع</p>
+          <div class="preview-prob">32.3%</div>
+          <div class="preview-meter"><span></span><i></i></div>
+          <div class="preview-rows">
+            <div><span>العطش الشديد</span><b>+2.40</b></div>
+            <div><span>كثرة التبول</span><b>+2.28</b></div>
+          </div>
+          <p class="preview-note">معاينة لشكل النتيجة (مثال توضيحي)</p>
+        </div>
+      </div>
+      </div>
+
+      <div class="hero-stats">
+        <div><strong id="stat-tools">3</strong><span>أدوات متاحة دلوقتي</span></div>
+        <div><strong id="stat-models">3</strong><span>موديلات مدرَّبة</span></div>
+        <div><strong>0</strong><span>بيانات بتطلع من جهازك</span></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>الأدوات المتاحة</h2>
+      <p>كل أداة بموديلها المستقل، والحساب كله جوه المتصفح.</p>
+    </div>
+
+    <div class="spec-grid live-grid" id="spec-grid-live"></div>
+
+    <div class="section-head">
+      <h2>قريبًا</h2>
+      <p>تخصصات تحت التنفيذ — مش شغالة لسه.</p>
+    </div>
+
+    <div class="spec-grid" id="spec-grid-soon"></div>
+
+    <div class="steps-card">
+      <div class="step">
+        <span class="step-num">١</span>
+        <div><strong>تدخل البيانات</strong><p>اللي الأداة محتاجاه. كلها بتفضل على جهازك.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">٢</span>
+        <div><strong>النموذج يحسب</strong><p>باراميترز الموديل محمّلة في الصفحة، والحساب بيتم في المتصفح.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">٣</span>
+        <div><strong>تسأل وتفهم</strong><p>النتيجة مع شرح بالعربي للعوامل اللي أثرت في الحساب.</p></div>
+      </div>
+    </div>
+
+    <p class="home-note">
+      الأدوات تعليمية ومش بديل عن الدكتور.
+      <a href="#/warnings">اقرأ التحذيرات والتنبيهات كاملة</a>
+    </p>
+  </section>
+
+  <div id="model-routes"></div>
+
+  <!-- ============ الشات ============ -->
+  <section class="route" id="route-chat" hidden></section>
+
+  <!-- ============ صفحة التحذيرات ============ -->
+  <section class="route" id="route-warnings" hidden>
+    <div class="page-head">
+      <a class="back-link" href="#/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        الرئيسية
+      </a>
+      <h1>التحذيرات والتنبيهات</h1>
+      <p class="page-lead">اقرا الجزء ده قبل ما تستخدم أي أداة في شفا. باختصار: الأرقام اللي بتطلع من المنصة مش تشخيص، ومش بديل عن الدكتور.</p>
+    </div>
+
+    <div class="warn-grid">
+      <article class="card warn-card warn-key">
+        <h2>مشروع تعليمي</h2>
+        <p>شفا مشروع تعليمي لتعلم Machine Learning وبناء موديلات، ومش منتج تجاري ولا خدمة صحية. الهدف إن المستخدم يشوف إزاي الموديل بيحسب، وإيه اللي بيقدر يعمله وإيه اللي مبيقدرش.</p>
+      </article>
+
+      <article class="card warn-card warn-key">
+        <h2>مش جهاز طبي</h2>
+        <p>المنصة مش جهاز طبي، ومش معتمدة من أي جهة رقابية أو هيئة صحية، ومحصلتش على أي تصديق سريري. مفيش هنا أي حاجة معتمدة للاستخدام في التشخيص أو في اتخاذ قرار علاجي.</p>
+      </article>
+
+      <article class="card warn-card warn-key">
+        <h2>مش تشخيص ولا بديل عن الدكتور</h2>
+        <p>النتيجة تقدير إحصائي من إجابات على أسئلة أعراض. مش تحليل، ومش تشخيص، ومش بتغني عن الكشف. لو عندك أي أعراض، أو شاكك في حاجة، لازم تكشف عند دكتور متخصص.</p>
+      </article>
+    </div>
+
+    <article class="card warn-card">
+      <h2>حدود الداتا اللي الموديل اتدرب عليها</h2>
+      <ul class="warn-list">
+        <li><strong>استبيان أعراض مش تحاليل:</strong> الداتا (UCI 529 · Early Stage Diabetes Risk Prediction) إجابات نعم/لا على ١٤ عرض، مع العمر والجنس. مفيش أي تحليل معملي زي سكر صائم أو HbA1c.</li>
+        <li><strong>حجم صغير:</strong> ٥٢٠ صف في الأصل، وبعد حذف الصفوف المكررة بقوا <strong>٢٥١ صف</strong> بس. ده حجم صغير جدًا لأي موديل طبي.</li>
+        <li><strong>مصدر واحد:</strong> الداتا متجمعة من مستشفى تعليمي في بنجلاديش (سيلهيت)، فمش لازم تمثّل سكان مصر أو أي مكان تاني.</li>
+        <li><strong>مفيش قياسات:</strong> مفيش وزن أو طول أو BMI حقيقي، ولا ضغط، ولا تاريخ عائلي. «سمنة» هنا إجابة نعم/لا مش رقم.</li>
+        <li><strong>العمر بيدخل كـ«أكبر من صفر أو لأ»:</strong> ده أثر تقني لطريقة تجهيز الموديل (binarize)، فمفيش فرق بين ٣٠ سنة و٦٠ سنة في الحساب. وده واحد من أسباب إن الأداة تعليمية بالدرجة دي.</li>
+      </ul>
+    </article>
+
+    <article class="card warn-card">
+      <h2>أرقام الدقة، بمعناها الحقيقي</h2>
+      <div class="metric-table">
+        <div class="metric-row metric-head">
+          <span>الاختبار</span><span>الدقة</span><span>العدد</span>
+        </div>
+        <div class="metric-row">
+          <span>داتا اختبار مستقلة، عتبة 0.101</span><strong>84.3%</strong><span>43/51</span>
+        </div>
+        <div class="metric-row">
+          <span>نفس الداتا، عتبة 0.5</span><strong>80.4%</strong><span>41/51</span>
+        </div>
+        <div class="metric-row">
+          <span>على صفوف التدريب نفسها (in-sample)</span><strong>88.4%</strong><span>222/251</span>
+        </div>
+      </div>
+      <p>رقم التدريب (88.4%) أعلى لأنه على نفس البيانات اللي الموديل شافها، فمش مقياس حقيقي للأداء. الرقم المعتمد هو ٨٤.٣٪ على ٥١ صف اختبار، وده رقم على عينة صغيرة جدًا، فاحتمال الخطأ فيه كبير.</p>
+    </article>
+
+    <article class="card warn-card">
+      <h2>العتبة والإنذارات الكاذبة</h2>
+      <p>الموديل بيصنّف «احتمال مرتفع» عند احتمال 0.101، وهي عتبة أقل بكتير من 0.5. الاختيار ده بيرفع الحساسية (بيقلل عدد الحالات المصابة اللي بتفوت)، بس في المقابل بيزوّد الحالات السليمة اللي بتتصنّف إنذار كاذب. على داتا الاختبار، من ١٦ حالة سليمة اتصنّف ٥ منهم غلط على إنهم خطر.</p>
+    </article>
+
+    <article class="card warn-card">
+      <h2>الخصوصية</h2>
+      <p>كل الحسابات بتتم جوه المتصفح. البيانات اللي بتكتبها في الفورم مش بتتبعت لأي سيرفر، ومفيش أي حفظ أو تتبّع للإجابات. الصفحة بتحمّل خط من Google Fonts، وده الطلب الوحيد اللي بيخرج من المتصفح.</p>
+    </article>
+
+    <article class="card warn-card warn-action">
+      <h2>لو عندك أعراض</h2>
+      <p>الأعراض زي كثرة التبول، العطش الشديد، نزول الوزن من غير سبب، أو تأخر شفاء الجروح محتاجة كشف حقيقي وتحاليل. روح لدكتور باطنة أو غدد صماء، واعمل التحاليل اللي هيطلبها. متعتمدش على نتيجة هنا في أي قرار صحي.</p>
+    </article>
+  </section>
+
+</main>
+
+<nav class="bottom-nav" id="bottom-nav" aria-label="تنقل سريع"></nav>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Shifa · شفا · منصة تعليمية</span>
+    <span><a href="#/warnings">التحذيرات والتنبيهات</a></span>
+  </div>
+</footer>
+
+<script src="registry.js"></script>
+<script src="core/icons.js"></script>
+<script src="core/fields.js"></script>
+<script src="core/xray.js"></script>
+<script src="core/trees.js"></script>
+<script src="core/knn.js"></script>
+<script src="core/tabularPage.js"></script>
+<script src="core/imagePage.js"></script>
+<script src="core/theme.js"></script>
+<script src="core/router.js"></script>
+<script src="core/chat.js"></script>
+<script src="core/livechat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
